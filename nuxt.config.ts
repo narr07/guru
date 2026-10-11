@@ -17,6 +17,12 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  site: {
+    url: 'https://guru.permadi.dev',
+    name: 'Portal Dokumentasi Guru SD',
+    defaultLocale: 'id'
+  },
+
   content: {
     database: {
       type: 'd1',
@@ -34,24 +40,24 @@ export default defineNuxtConfig({
     }
   },
 
+  routeRules: {
+    '/kurikulum-merdeka/pengenalan': { redirect: { to: '/kurikulum/pengenalan', statusCode: 301 } },
+    '/kurikulum-merdeka/struktur-kurikulum-sd': { redirect: { to: '/kurikulum/struktur-kurikulum-sd', statusCode: 301 } },
+    '/kurikulum-merdeka/capaian-pembelajaran-cp': { redirect: { to: '/kurikulum/capaian-pembelajaran-cp', statusCode: 301 } },
+    '/kurikulum-merdeka/pembelajaran-berdiferensiasi': { redirect: { to: '/kurikulum/pembelajaran-berdiferensiasi', statusCode: 301 } },
+    '/kurikulum-merdeka/asesmen': { redirect: { to: '/kurikulum/asesmen', statusCode: 301 } },
+    '/kurikulum-merdeka/projek-p5/panduan-umum': { redirect: { to: '/kurikulum/kokurikuler/panduan-umum', statusCode: 301 } },
+    '/kurikulum-merdeka/projek-p5/contoh-tema-projek': { redirect: { to: '/kurikulum/kokurikuler/contoh-tema-kegiatan', statusCode: 301 } },
+    '/kurikulum-merdeka/projek-p5/dokumentasi-pelaporan': { redirect: { to: '/kurikulum/kokurikuler/asesmen-pelaporan', statusCode: 301 } },
+    '/administrasi/rapor-kurikulum-merdeka': { redirect: { to: '/administrasi/rapor', statusCode: 301 } },
+    '/administrasi/administrasi-projek-p5': { redirect: { to: '/administrasi/administrasi-kokurikuler', statusCode: 301 } }
+  },
+
   experimental: {
     asyncContext: true
   },
 
   compatibilityDate: '2026-06-30',
-
-  // routeRules: {
-  //   '/pendahuluan/**': { swr: true },
-  //   '/mulai-di-sini/**': { swr: true },
-  //   '/administrasi/**': { swr: true },
-  //   '/kurikulum-merdeka/**': { swr: true },
-  //   '/materi-bahan-ajar/**': { swr: true },
-  //   '/strategi-metode/**': { swr: true },
-  //   '/teknologi-digital/**': { swr: true },
-  //   '/pengembangan-profesional/**': { swr: true },
-  //   '/kesejahteraan-soft-skills/**': { swr: true },
-  //   '/sumber-daya-referensi/**': { swr: true }
-  // },
 
   nitro: {
     preset: 'cloudflare_pages',
@@ -103,10 +109,10 @@ export default defineNuxtConfig({
         ]
       },
       {
-        title: 'Kurikulum Merdeka untuk SD',
+        title: 'Kurikulum SD',
         contentCollection: 'docs',
         contentFilters: [
-          { field: 'path', operator: 'LIKE', value: '/kurikulum-merdeka%' }
+          { field: 'path', operator: 'LIKE', value: '/kurikulum/%' }
         ]
       },
       {

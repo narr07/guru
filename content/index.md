@@ -1,7 +1,7 @@
 ---
 seo:
-  title: Nuxt Docs Template
-  description: Create stunning, fast and SEO-optimized documentation sites with Nuxt UI.
+  title: Portal Dokumentasi Guru SD
+  description: Panduan praktis administrasi, kurikulum, kokurikuler, dan strategi mengajar untuk guru sekolah dasar, disusun berdasarkan regulasi Kemendikdasmen yang berlaku.
 ---
 
 ::u-page-hero
@@ -10,36 +10,34 @@ class: dark:bg-gradient-to-b from-neutral-900 to-neutral-950
 orientation: vertical
 ---
 
-
 #top
 :hero-background
 
 #title
-Belajar Lebih Mudah dan [Efektif]{.text-primary}.
+Panduan kerja guru SD, [ringkas dan bersumber]{.text-primary}.
 
 #description
-Dokumentasi guru yang lengkap, mudah diakses, dan dapat digunakan kembali untuk semua jenjang pendidikan. Guru permadi adalah platform untuk berbagi pengetahuan dan pengalaman antar guru.
+Administrasi kelas, struktur kurikulum, kokurikuler, asesmen, sampai ide mengajar per mata pelajaran. Semuanya ditulis untuk langsung dipakai, dengan rujukan ke regulasi yang berlaku.
 
 #links
   :::u-button
   ---
   size: xl
-  to: /pendahuluan/latar-belakang
+  to: /mulai-di-sini/selamat-datang
   trailing-icon: i-lucide-arrow-right
   ---
-  Mulai Membaca
+  Mulai di Sini
   :::
 
   :::u-button
   ---
   color: neutral
-  icon: i-simple-icons-github
+  icon: i-lucide-folder-open
   size: xl
-  target: _blank
-  to: https://github.com/nuxt-ui-templates/docs
+  to: /administrasi/daftar-lengkap
   variant: outline
   ---
-  Use this template
+  Lihat Administrasi
   :::
 ::
 
@@ -48,86 +46,118 @@ Dokumentasi guru yang lengkap, mudah diakses, dan dapat digunakan kembali untuk 
 class: dark:bg-neutral-950
 ---
 #title
-Powered by Nuxt UI components
+Cari sesuai kebutuhan Anda
 
-#links
-  :::u-button
-  ---
-  color: neutral
-  size: lg
-  target: _blank
-  to: https://ui.nuxt.com/docs/getting-started/installation/nuxt
-  trailingIcon: i-lucide-arrow-right
-  variant: subtle
-  ---
-  Explore Nuxt UI
-  :::
+#description
+Setiap bagian berdiri sendiri. Buka yang sedang Anda perlukan, tidak harus berurutan.
 
 #features
   :::u-page-feature
   ---
-  icon: i-lucide-palette
+  icon: i-lucide-compass
+  to: /mulai-di-sini/selamat-datang
   ---
   #title
-  100+ UI Components
+  Mulai di Sini
 
   #description
-  Access the complete Nuxt UI component library. From badges to modals, everything styled and accessible out of the box.
+  Checklist awal tahun ajaran, tips tahun pertama, dan kesalahan yang sering dialami guru baru.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-type
+  icon: i-lucide-clipboard-list
+  to: /administrasi/daftar-lengkap
   ---
   #title
-  Beautiful Typography
+  Administrasi Guru
 
   #description
-  Pre-styled prose components with perfect visual harmony. No need for @tailwindcss/typography - get precise control over every element.
+  Prota, promes, ATP, perencanaan pembelajaran, jurnal harian, buku nilai, dan rapor.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-layers
+  icon: i-lucide-book-open
+  to: /kurikulum/pengenalan
   ---
   #title
-  Rich Prose Components
+  Kurikulum
 
   #description
-  Accordions, cards, callouts, tabs, steps, code blocks, and more - all provided by Nuxt UI for interactive documentation.
+  Struktur kurikulum SD, alokasi jam pelajaran per kelas, Capaian Pembelajaran, dan asesmen.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-search
+  icon: i-lucide-users
+  to: /kurikulum/kokurikuler/panduan-umum
   ---
   #title
-  Built-in Search
+  Kokurikuler
 
   #description
-  Full-text search with ContentSearch component. No need for Algolia - instant, relevant results with keyboard shortcuts (⌘K).
+  Tiga bentuk kegiatan, delapan dimensi profil lulusan, contoh tema, dan cara melaporkannya di rapor.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-navigation
+  icon: i-lucide-library
+  to: /materi-bahan-ajar/bahasa-indonesia
   ---
   #title
-  Smart Navigation
+  Materi & Bahan Ajar
 
   #description
-  Auto-generated navigation with ContentNavigation and ContentToc components. Sticky table of contents and prev/next links.
+  Ringkasan capaian, contoh tujuan pembelajaran, dan ide kegiatan untuk setiap mata pelajaran.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-moon
+  icon: i-lucide-lightbulb
+  to: /strategi-metode/deep-learning
   ---
   #title
-  Dark Mode Ready
+  Strategi & Metode
 
   #description
-  Automatic theme switching with smooth transitions. Respects system preferences and remembers user choice.
+  Pembelajaran mendalam, model pembelajaran, pengelolaan kelas, dan kelas inklusi.
+  :::
+
+  :::u-page-feature
+  ---
+  icon: i-lucide-monitor-smartphone
+  to: /teknologi-digital/platform-resmi
+  ---
+  #title
+  Teknologi & Digital
+
+  #description
+  Platform resmi kementerian, perangkat kolaborasi, dan pemanfaatan kecerdasan artifisial.
+  :::
+
+  :::u-page-feature
+  ---
+  icon: i-lucide-graduation-cap
+  to: /pengembangan-profesional/ppg
+  ---
+  #title
+  Pengembangan Profesional
+
+  #description
+  PPG, sertifikasi, komunitas belajar, penelitian tindakan kelas, dan portofolio guru.
+  :::
+
+  :::u-page-feature
+  ---
+  icon: i-lucide-scale
+  to: /sumber-daya-referensi/peraturan-juknis
+  ---
+  #title
+  Peraturan & Referensi
+
+  #description
+  Daftar regulasi lengkap dengan nomor dan tahunnya, tautan resmi, dan jawaban atas pertanyaan umum.
   :::
 ::
 
@@ -136,86 +166,76 @@ Powered by Nuxt UI components
 class: dark:bg-neutral-950
 ---
 #title
-Enhanced with Nuxt Content
+Ditulis dari sumber resmi
 
-#links
-  :::u-button
-  ---
-  color: neutral
-  size: lg
-  target: _blank
-  to: https://content.nuxt.com/docs/getting-started/installation
-  trailingIcon: i-lucide-arrow-right
-  variant: subtle
-  ---
-  Explore Nuxt Content
-  :::
+#description
+Isi situs ini dicocokkan dengan naskah regulasi dan panduan Kemendikdasmen. Nomor aturannya dicantumkan supaya Anda dapat memeriksanya sendiri.
 
 #features
-  :::u-page-feature
-  ---
-  icon: i-simple-icons-markdown
-  ---
-  #title
-  MDC Enhanced Markdown
-
-  #description
-  Write in Markdown while embedding Vue components. Seamlessly integrate interactive elements in your content.
-  :::
-
   :::u-page-feature
   ---
   icon: i-lucide-file-text
   ---
   #title
-  File-based Routing
+  Permendikdasmen 13/2025
 
   #description
-  Organize content in folders and files. Your documentation structure automatically becomes your navigation.
+  Kerangka dasar dan struktur kurikulum, termasuk alokasi jam pelajaran dan kokurikuler.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-code
+  icon: i-lucide-target
   ---
   #title
-  Syntax Highlighting
+  Standar Kompetensi Lulusan
 
   #description
-  Beautiful code blocks with language detection, line numbers, and copy buttons. Support for 100+ languages.
+  Permendikdasmen 10/2025, yang memuat delapan dimensi profil lulusan.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-database
+  icon: i-lucide-route
   ---
   #title
-  Content Database
+  Standar Proses
 
   #description
-  Query your content with a MongoDB-like API. Filter, sort, and search through your documentation programmatically.
+  Permendikdasmen 1/2026, yang mengatur perencanaan, pelaksanaan, dan penilaian proses pembelajaran.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-file-code
+  icon: i-lucide-list-checks
   ---
   #title
-  Frontmatter Support
+  Capaian Pembelajaran
 
   #description
-  Add metadata to your content files. Define SEO tags, navigation properties, and custom fields.
+  Keputusan Kepala BSKAP 046/H/KR/2025 beserta perubahannya.
   :::
 
   :::u-page-feature
   ---
-  icon: i-lucide-git-branch
+  icon: i-lucide-notebook-pen
   ---
   #title
-  Version Control
+  Panduan Pembelajaran dan Asesmen
 
   #description
-  Content lives in your repository. Branch, review, and deploy documentation alongside your code.
+  Edisi revisi 2025, rujukan untuk perencanaan, asesmen, pengolahan nilai, dan rapor.
+  :::
+
+  :::u-page-feature
+  ---
+  icon: i-lucide-puzzle
+  ---
+  #title
+  Panduan Kokurikuler
+
+  #description
+  Rujukan untuk bentuk kegiatan, perencanaan, asesmen, dan pelaporan kokurikuler.
   :::
 ::
 
@@ -223,18 +243,16 @@ Enhanced with Nuxt Content
   :::u-page-c-t-a
   ---
   links:
-    - label: Mulai Sekarang
-      to: /pendahuluan/latar-belakang
+    - label: Mulai Membaca
+      to: /mulai-di-sini/selamat-datang
       trailingIcon: i-lucide-arrow-right
-    - label: View on GitHub
-      to: https://github.com/nuxt-ui-templates/docs
-      target: _blank
+    - label: Lihat Daftar Regulasi
+      to: /sumber-daya-referensi/peraturan-juknis
       variant: subtle
-      icon: i-simple-icons-github
+      icon: i-lucide-scale
   class: dark:bg-neutral-950
-  description: Join thousands of developers building with Nuxt and Nuxt UI. Get
-    this template and start shipping today.
-  title: Ready to build an amazing documentation?
+  description: Mulai dari checklist awal tahun ajaran, atau langsung buka topik yang sedang Anda kerjakan.
+  title: Siap menata administrasi dan pembelajaran kelas Anda?
   ---
   :stars-bg
   :::
