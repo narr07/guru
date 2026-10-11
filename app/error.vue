@@ -7,13 +7,14 @@ defineProps<{
 
 useHead({
   htmlAttrs: {
-    lang: 'en'
+    lang: 'id'
   }
 })
 
 useSeoMeta({
-  title: 'Page not found',
-  description: 'We are sorry but this page could not be found.'
+  title: 'Halaman tidak ditemukan',
+  description: 'Halaman yang Anda cari tidak ada atau sudah dipindahkan.',
+  robots: 'noindex'
 })
 
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'))

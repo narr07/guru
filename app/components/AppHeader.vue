@@ -41,8 +41,6 @@ const { header } = useAppConfig()
       <NuxtLink :to="header?.to || '/'">
         <AppLogo class="w-auto h-8 shrink-0 text-black dark:text-white" />
       </NuxtLink>
-
-      <!-- <TemplateMenu /> -->
     </template>
 
     <template #right>

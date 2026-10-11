@@ -10,33 +10,33 @@ const mdPath = computed(() => `${site.url}/raw${route.path}.md`)
 
 const items = [
   {
-    label: 'Copy Markdown link',
+    label: 'Salin tautan Markdown',
     icon: 'i-lucide-link',
     onSelect() {
       copy(mdPath.value)
       toast.add({
-        title: 'Copied to clipboard',
+        title: 'Tersalin ke papan klip',
         icon: 'i-lucide-check-circle'
       })
     }
   },
   {
-    label: 'View as Markdown',
+    label: 'Lihat sebagai Markdown',
     icon: 'i-simple-icons:markdown',
     target: '_blank',
     to: `/raw${route.path}.md`
   },
   {
-    label: 'Open in ChatGPT',
+    label: 'Buka di ChatGPT',
     icon: 'i-simple-icons:openai',
     target: '_blank',
-    to: `https://chatgpt.com/?hints=search&q=${encodeURIComponent(`Read ${mdPath.value} so I can ask questions about it.`)}`
+    to: `https://chatgpt.com/?hints=search&q=${encodeURIComponent(`Baca ${mdPath.value} supaya saya bisa bertanya tentang isinya.`)}`
   },
   {
-    label: 'Open in Claude',
+    label: 'Buka di Claude',
     icon: 'i-simple-icons:anthropic',
     target: '_blank',
-    to: `https://claude.ai/new?q=${encodeURIComponent(`Read ${mdPath.value} so I can ask questions about it.`)}`
+    to: `https://claude.ai/new?q=${encodeURIComponent(`Baca ${mdPath.value} supaya saya bisa bertanya tentang isinya.`)}`
   }
 ]
 
@@ -48,7 +48,7 @@ async function copyPage() {
 <template>
   <UFieldGroup>
     <UButton
-      label="Copy page"
+      label="Salin halaman"
       :icon="copied ? 'i-lucide-copy-check' : 'i-lucide-copy'"
       color="neutral"
       variant="outline"
@@ -73,7 +73,7 @@ async function copyPage() {
         size="sm"
         color="neutral"
         variant="outline"
-        aria-label="Open copy actions menu"
+        aria-label="Buka menu salin"
       />
     </UDropdownMenu>
   </UFieldGroup>

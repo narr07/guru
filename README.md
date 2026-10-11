@@ -1,62 +1,56 @@
-# Nuxt Docs Template
+# Portal Dokumentasi Guru SD
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+Situs dokumentasi untuk guru sekolah dasar: administrasi kelas, kurikulum, kokurikuler, asesmen, dan strategi mengajar. Isinya dicocokkan dengan regulasi dan panduan Kemendikdasmen.
 
-Use this template to build your own documentation with [Nuxt UI](https://ui.nuxt.com) quickly.
+Situs: <https://guru.permadi.dev>
 
-- [Live demo](https://docs-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+## Teknologi
 
-<a href="https://docs-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/docs-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/docs-light.png">
-    <img alt="Nuxt Docs Template" src="https://ui.nuxt.com/assets/templates/nuxt/docs-light.png">
-  </picture>
-</a>
+- [Nuxt](https://nuxt.com) 4 dengan [Nuxt Content](https://content.nuxt.com) dan [Nuxt UI](https://ui.nuxt.com)
+- Basis data konten: Cloudflare D1 (binding `guru`)
+- Hosting: Cloudflare Pages (preset Nitro `cloudflare_pages`)
+- Penyuntingan konten: Nuxt Studio di rute `/guru`
+- Pengelola paket: [Bun](https://bun.sh)
 
-## Quick Start
+Butuh Node.js `^22.22.3`, `^24.15.0`, atau `>=26`.
 
-```bash [Terminal]
-npm create nuxt@latest -- -t ui/docs
-```
-
-## Deploy your own
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=docs&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fdocs&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fdocs-dark.png&demo-url=https%3A%2F%2Fdocs-template.nuxt.dev%2F&demo-title=Nuxt%20Docs%20Template&demo-description=A%20documentation%20template%20powered%20by%20Nuxt%20Content.)
-
-## Setup
-
-Make sure to install the dependencies:
+## Menjalankan di lokal
 
 ```bash
-pnpm install
+bun install
+bun run dev
 ```
 
-## Development Server
+Server pengembangan berjalan di `http://localhost:3000`.
 
-Start the development server on `http://localhost:3000`:
+Salin `.env.example` menjadi `.env` lalu isi nilainya. `NUXT_PUBLIC_SITE_URL` dipakai untuk URL kanonis dan gambar Open Graph.
 
-```bash
-pnpm dev
-```
+## Perintah lain
 
-## Production
+| Perintah | Kegunaan |
+| :--- | :--- |
+| `bun run build` | Build produksi ke folder `dist/` |
+| `bun run preview` | Pratinjau hasil build |
+| `bun run lint` | Pemeriksaan ESLint |
+| `bun run typecheck` | Pemeriksaan tipe |
 
-Build the application for production:
+Bila build berhenti dengan pesan `JavaScript heap out of memory`, naikkan batas memori Node, misalnya `NODE_OPTIONS=--max-old-space-size=8192`.
 
-```bash
-pnpm build
-```
+## Struktur
 
-Locally preview production build:
+| Folder | Isi |
+| :--- | :--- |
+| `content/` | Halaman dokumentasi (Markdown). Angka di depan nama folder dan file menentukan urutan menu |
+| `app/` | Tata letak, halaman, dan komponen |
+| `server/routes/raw/` | Keluaran Markdown mentah setiap halaman (`/raw/<path>.md`) |
+| `server/mcp/` | Tool dan prompt untuk server MCP |
 
-```bash
-pnpm preview
-```
+## Menulis konten
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Setiap halaman diawali frontmatter `title` dan `description`. Klaim tentang kurikulum harus dapat dirujuk ke regulasi; daftar rujukannya ada di halaman [Peraturan & Juknis](content/91.sumber-daya-referensi/2.peraturan-juknis.md), dan catatan pemeriksaan terakhir ada di [laporan-analisis-konten.md](laporan-analisis-konten.md).
 
-## Renovate integration
+Bila URL halaman berubah, tambahkan pengalihan dari URL lama di `routeRules` pada `nuxt.config.ts`.
 
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+## Lisensi
+
+[MIT](LICENSE)

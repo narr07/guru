@@ -1,8 +1,13 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: 'emerald',
-      neutral: 'neutral'
+      primary: 'pink',
+      secondary: 'violet',
+      success: 'green',
+      info: 'blue',
+      warning: 'yellow',
+      error: 'red',
+      neutral: 'saturated-mauve'
     },
     footer: {
       slots: {
@@ -44,17 +49,16 @@ export default defineAppConfig({
   toc: {
     title: 'Daftar Isi',
     bottom: {
-      title: 'Aksi Cepat',
-      edit: 'https://github.com/narr07/guru/edit/master/content',
       links: [{
         icon: 'i-lucide-star',
-        label: 'Beri Bintang di GitHub',
+        label: 'GitHub',
         to: 'https://github.com/narr07/guru',
         target: '_blank'
       }, {
-        icon: 'i-lucide-download',
-        label: 'Template Siap Pakai',
-        to: '/administrasi/kumpulan-template-siap-pakai'
+        icon: 'i-lucide-user',
+        label: 'narr07',
+        to: 'https://permadi.dev',
+        target: '_blank'
       }]
     }
   }
