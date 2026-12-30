@@ -16,6 +16,7 @@ Tujuan: setiap halaman yang membahas dokumen memiliki contoh terisi dan format k
 ```sh
 python scripts/lampiran/excel.py
 python scripts/lampiran/word.py
+python scripts/lampiran/word_asesmen.py
 pwsh scripts/lampiran/hitung.ps1 <path lengkap public/unduhan> <folder pdf>    # wajib: menyimpan hasil rumus Excel
 pwsh scripts/lampiran/pdf-word.ps1 <path lengkap public/unduhan> <folder pdf>  # pratinjau Word
 python scripts/lampiran/cek.py                                                 # semua tautan ada berkasnya
@@ -27,8 +28,8 @@ Perlu Python (openpyxl, python-docx) dan Microsoft Office. Lihat setiap PDF sebe
 
 | Tahap | Isi | Status |
 | :--- | :--- | :--- |
-| 1 | 12 dokumen administrasi (18 berkas), halaman Kumpulan Template, tautan di 13 halaman administrasi | Selesai dibuat |
-| 2 | Kurikulum: contoh kisi-kisi, soal, dan rubrik asesmen; KKTP; pemetaan diferensiasi; lembar asesmen kokurikuler | Belum |
+| 1 | 12 dokumen administrasi (18 berkas), halaman Kumpulan Template, tautan di 13 halaman administrasi | Tayang 30 Desember 2026 |
+| 2 | Kurikulum: kisi-kisi dan soal, KKTP, observasi, asesmen awal dan pemetaan, rencana kokurikuler setahun, refleksi kokurikuler (12 berkas); urutan menu administrasi | Tayang 30 Desember 2026 |
 | 3 | Pengembangan profesional: proposal dan laporan PTK, portofolio guru, notula dan daftar hadir KKG | Belum |
 | 4 | Strategi: kesepakatan kelas, Program Pembelajaran Individual, jurnal literasi, contoh sintaks model pembelajaran | Belum |
 | 5 | Materi per mata pelajaran: ringkasan CP dan TP per kelas serta satu LKPD per mata pelajaran | Belum |
