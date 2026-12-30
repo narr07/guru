@@ -18,6 +18,9 @@ python scripts/lampiran/excel.py
 python scripts/lampiran/word.py
 python scripts/lampiran/word_asesmen.py
 python scripts/lampiran/word_profesi.py
+python scripts/lampiran/word_strategi.py
+python scripts/lampiran/word_lkpd.py
+python scripts/lampiran/word_umum.py
 python scripts/lampiran/excel_profesi.py
 pwsh scripts/lampiran/hitung.ps1 <path lengkap public/unduhan> <folder pdf>    # wajib: menyimpan hasil rumus Excel
 pwsh scripts/lampiran/pdf-word.ps1 <path lengkap public/unduhan> <folder pdf>  # pratinjau Word
@@ -33,8 +36,7 @@ Perlu Python (openpyxl, python-docx) dan Microsoft Office. Lihat setiap PDF sebe
 | 1 | 12 dokumen administrasi (18 berkas), halaman Kumpulan Template, tautan di 13 halaman administrasi | Tayang 30 Desember 2026 |
 | 2 | Kurikulum: kisi-kisi dan soal, KKTP, observasi, asesmen awal dan pemetaan, rencana kokurikuler setahun, refleksi kokurikuler (12 berkas); urutan menu administrasi | Tayang 30 Desember 2026 |
 | 3 | Pengembangan profesional: rencana dan laporan PTK, portofolio, berkas KKG, penghitung angka kredit (9 berkas); isi disesuaikan dengan aturan 2025-2026 | Tayang 30 Desember 2026 |
-| 4 | Strategi: kesepakatan kelas, Program Pembelajaran Individual, jurnal literasi, contoh sintaks model pembelajaran | Belum |
-| 5 | Materi per mata pelajaran: ringkasan CP dan TP per kelas serta satu LKPD per mata pelajaran | Belum |
-| 6 | Teknologi, soft skills, dan referensi: pembaruan tautan resmi, surat dan pesan untuk orang tua, daftar periksa | Belum |
+| 4 | Strategi: kesepakatan kelas, Program Pembelajaran Individual, jurnal literasi, langkah model pembelajaran (8 berkas) | Tayang 31 Desember 2026 |
+| 5 | Materi per mata pelajaran: ringkasan CP dan TP per kelas, satu LKPD per mata pelajaran dengan kuncinya (18 berkas) | Tayang 31 Desember 2026 |
+| 6 | Teknologi, soft skills, dan referensi: tautan resmi baru, surat orang tua, persetujuan foto, catatan pertemuan, daftar periksa, naskah video, rencana mingguan (12 berkas) | Tayang 31 Desember 2026 |
 
-Halaman tahap 3, 4, dan 6 umumnya baru sekitar 250 kata, jadi isinya ikut diperdalam, bukan hanya diberi lampiran.

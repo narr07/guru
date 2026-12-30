@@ -105,7 +105,7 @@ class Dok:
         t = self.d.add_table(rows=1, cols=2)
         t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
         for c, a in zip(t.rows[0].cells, (f'Mengetahui,\n{kiri}', f'....................., .....................\n{kanan}')):
-            c.text = f'{a}\n\n\n\n(....................................)\nNIP.'
+            c.text = f'{a}\n\n\n\n(....................................)' + ('' if 'Orang Tua' in a else '\nNIP.')
 
     def simpan(self, nama):
         self.d.save(KELUARAN / f'{"format" if self.kosong else "contoh"}-{nama}.docx')
