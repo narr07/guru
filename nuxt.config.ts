@@ -89,7 +89,8 @@ export default defineNuxtConfig({
             '/raw/*',
             '/strategi-metode/*',
             '/sumber-daya-referensi/*',
-            '/teknologi-digital/*'
+            '/teknologi-digital/*',
+            '/unduhan/*'
           ]
         }
       }
