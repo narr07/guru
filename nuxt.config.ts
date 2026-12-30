@@ -41,16 +41,21 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/kurikulum-merdeka/pengenalan': { redirect: { to: '/kurikulum/pengenalan', statusCode: 301 } },
-    '/kurikulum-merdeka/struktur-kurikulum-sd': { redirect: { to: '/kurikulum/struktur-kurikulum-sd', statusCode: 301 } },
-    '/kurikulum-merdeka/capaian-pembelajaran-cp': { redirect: { to: '/kurikulum/capaian-pembelajaran-cp', statusCode: 301 } },
-    '/kurikulum-merdeka/pembelajaran-berdiferensiasi': { redirect: { to: '/kurikulum/pembelajaran-berdiferensiasi', statusCode: 301 } },
-    '/kurikulum-merdeka/asesmen': { redirect: { to: '/kurikulum/asesmen', statusCode: 301 } },
-    '/kurikulum-merdeka/projek-p5/panduan-umum': { redirect: { to: '/kurikulum/kokurikuler/panduan-umum', statusCode: 301 } },
-    '/kurikulum-merdeka/projek-p5/contoh-tema-projek': { redirect: { to: '/kurikulum/kokurikuler/contoh-tema-kegiatan', statusCode: 301 } },
-    '/kurikulum-merdeka/projek-p5/dokumentasi-pelaporan': { redirect: { to: '/kurikulum/kokurikuler/asesmen-pelaporan', statusCode: 301 } },
-    '/administrasi/rapor-kurikulum-merdeka': { redirect: { to: '/administrasi/rapor', statusCode: 301 } },
-    '/administrasi/administrasi-projek-p5': { redirect: { to: '/administrasi/administrasi-kokurikuler', statusCode: 301 } }
+    '/kurikulum-merdeka/pengenalan': { redirect: { to: '/kurikulum/pengenalan/', statusCode: 301 } },
+    '/kurikulum-merdeka/struktur-kurikulum-sd': { redirect: { to: '/kurikulum/struktur-kurikulum-sd/', statusCode: 301 } },
+    '/kurikulum-merdeka/capaian-pembelajaran-cp': { redirect: { to: '/kurikulum/capaian-pembelajaran-cp/', statusCode: 301 } },
+    '/kurikulum-merdeka/pembelajaran-berdiferensiasi': { redirect: { to: '/kurikulum/pembelajaran-berdiferensiasi/', statusCode: 301 } },
+    '/kurikulum-merdeka/asesmen': { redirect: { to: '/kurikulum/asesmen/', statusCode: 301 } },
+    '/kurikulum-merdeka/projek-p5/panduan-umum': { redirect: { to: '/kurikulum/kokurikuler/panduan-umum/', statusCode: 301 } },
+    '/kurikulum-merdeka/projek-p5/contoh-tema-projek': { redirect: { to: '/kurikulum/kokurikuler/contoh-tema-kegiatan/', statusCode: 301 } },
+    '/kurikulum-merdeka/projek-p5/dokumentasi-pelaporan': { redirect: { to: '/kurikulum/kokurikuler/asesmen-pelaporan/', statusCode: 301 } },
+    '/administrasi/rapor-kurikulum-merdeka': { redirect: { to: '/administrasi/rapor/', statusCode: 301 } },
+    '/administrasi/administrasi-projek-p5': { redirect: { to: '/administrasi/administrasi-kokurikuler/', statusCode: 301 } },
+    // Struktur situs lama, masih dicari Google
+    '/pendahuluan/visi-misi': { redirect: { to: '/pendahuluan/visi-misi-tujuan/', statusCode: 301 } },
+    '/pendahuluan/tujuan': { redirect: { to: '/pendahuluan/visi-misi-tujuan/', statusCode: 301 } },
+    '/model-pembelajaran/**': { redirect: { to: '/strategi-metode/model-pembelajaran/', statusCode: 301 } },
+    '/media-pembelajaran/buku/**': { redirect: { to: '/sumber-daya-referensi/buku-digital-emodul/', statusCode: 301 } }
   },
 
   experimental: {
@@ -63,9 +68,31 @@ export default defineNuxtConfig({
     preset: 'cloudflare_pages',
     prerender: {
       routes: [
-        '/'
+        '/',
+        '/404.html'
       ],
       crawlLinks: true
+    },
+    cloudflare: {
+      pages: {
+        routes: {
+          // Cloudflare Pages hanya menerima 100 aturan. Tanpa wildcard ini Nitro mendaftar tiap berkas,
+          // sisanya terpotong, dan halaman yang terpotong dijawab 404 oleh Worker.
+          exclude: [
+            '/administrasi/*',
+            '/kesejahteraan-soft-skills/*',
+            '/kurikulum/*',
+            '/materi-bahan-ajar/*',
+            '/mulai-di-sini/*',
+            '/pendahuluan/*',
+            '/pengembangan-profesional/*',
+            '/raw/*',
+            '/strategi-metode/*',
+            '/sumber-daya-referensi/*',
+            '/teknologi-digital/*'
+          ]
+        }
+      }
     }
   },
 

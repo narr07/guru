@@ -8,6 +8,8 @@ const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSe
 
 const route = useRoute()
 const site = useSiteConfig()
+// Cloudflare Pages mengalihkan alamat tanpa garis miring, jadi canonical harus bergaris miring
+const canonicalUrl = computed(() => `${site.url}${route.path.replace(/\/$/, '')}/`)
 
 useHead({
   meta: [
@@ -18,7 +20,7 @@ useHead({
     { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
     { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     { rel: 'manifest', href: '/site.webmanifest' },
-    { rel: 'canonical', href: () => `${site.url}${route.path === '/' ? '' : route.path}` }
+    { rel: 'canonical', href: canonicalUrl }
   ],
   htmlAttrs: {
     lang: 'id'
@@ -30,7 +32,7 @@ useSeoMeta({
   ogSiteName: seo?.siteName,
   ogType: 'website',
   ogLocale: 'id_ID',
-  ogUrl: () => `${site.url}${route.path === '/' ? '' : route.path}`,
+  ogUrl: canonicalUrl,
   twitterCard: 'summary_large_image'
 })
 
