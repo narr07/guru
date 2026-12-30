@@ -5,7 +5,7 @@ const { footer } = useAppConfig()
 <template>
   <UFooter>
     <template #left>
-      {{ footer.credits }}
+      {{ footer.credits }} · <ULink to="https://permadi.dev" target="_blank" class="underline">Dinar Permadi</ULink>
     </template>
 
     <template #right>
