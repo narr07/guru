@@ -1,10 +1,10 @@
 # Hitung rumus dengan Excel dan buat PDF pratinjau. Pakai: pwsh hitung.ps1 <folder unduhan> <folder pdf>
-param([string]$Sumber, [string]$Pdf)
+param([string]$Sumber, [string]$Pdf, [string]$Pola = '*')
 New-Item -ItemType Directory -Force $Pdf | Out-Null
 $x = New-Object -ComObject Excel.Application
 $x.Visible = $false; $x.DisplayAlerts = $false
 try {
-  foreach ($f in Get-ChildItem $Sumber -Filter *.xlsx) {
+  foreach ($f in Get-ChildItem $Sumber -Filter "$Pola.xlsx") {
     $b = $x.Workbooks.Open($f.FullName)
     $x.CalculateFull()
     $salah = 0; $rumus = 0
