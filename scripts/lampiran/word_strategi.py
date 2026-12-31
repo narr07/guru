@@ -1,5 +1,7 @@
 """Lampiran tahap 4: strategi dan metode. Jalankan: python scripts/lampiran/word_strategi.py"""
-from data import MURID, SEKOLAH, TAHUN
+from docx.oxml import OxmlElement
+
+from data import GURU, KEPALA, MURID, SEKOLAH, TAHUN
 from word import Dok
 
 
@@ -25,25 +27,43 @@ def kesepakatan(k):
 
 
 def ppi(k):
-    d = Dok('PROGRAM PEMBELAJARAN INDIVIDUAL (PPI)', k)
-    d.p('Rahasia. Simpan terkunci dan bagikan hanya kepada orang tua dan pendidik yang mendampingi. Contoh ini memakai murid rekaan.', 'Rahasia. Simpan terkunci dan bagikan hanya kepada orang tua dan pendidik yang mendampingi')
-    d.identitas([('Kode murid', 'Murid A'), ('Kelas / Fase', 'IV / B'), ('Sekolah', SEKOLAH), ('Masa berlaku', 'Agustus sampai Oktober 2026'), ('Tim', 'Orang tua, guru kelas, dan guru pendamping khusus dari Unit Layanan Disabilitas')])
-    d.h('A. Dasar penyusunan')
-    d.p('Hasil asesmen fungsional sekolah pada Juli 2026 yang difasilitasi Unit Layanan Disabilitas, pengamatan guru selama dua minggu, dan cerita orang tua. Guru mencatat kebutuhan belajar dan tidak menetapkan diagnosis.', 'Sumber informasi dan tanggalnya. Diagnosis hanya boleh ditulis oleh tenaga ahli')
-    d.h('B. Profil belajar')
-    d.tabel(None, [('Kekuatan dan minat', 'Mudah memahami penjelasan lisan, suka menggambar, dan senang membantu teman.'), ('Hambatan', 'Membaca kalimat panjang memerlukan waktu lama dan huruf yang mirip sering tertukar.'), ('Keadaan sekarang', 'Membaca 20 dari 30 kata umum dengan tepat. Memahami bacaan bila dibacakan.'), ('Yang membantu', 'Huruf besar dengan jarak longgar, gambar, dan petunjuk satu langkah.')], [5, 12], tetap=1, tinggi=1.5)
-    d.h('C. Tujuan tiga bulan')
-    d.tabel(['No', 'Tujuan yang dapat diukur', 'Keadaan awal', 'Target', 'Cara menilai'], [
-        (1, 'Membaca kata umum dari kartu dengan tepat', '20 dari 30', '27 dari 30', 'Daftar cek setiap dua minggu'), (2, 'Menjawab pertanyaan tentang isi bacaan 3 kalimat yang dibaca sendiri', '1 dari 3', '3 dari 3', 'Tanya jawab lisan')], [1, 6.5, 3, 2.7, 3.8], n=3, tinggi=1.4)
-    d.h('D. Penyesuaian di kelas')
-    d.tabel(['Bagian', 'Penyesuaian'], [('Bahan', 'Teks dicetak dengan huruf lebih besar. Kata kunci diberi gambar.'), ('Cara belajar', 'Petunjuk diberikan satu per satu. Teman membacakan bila murid meminta.'), ('Tugas dan asesmen', 'Boleh menjawab lisan. Waktu ditambah 15 menit.'), ('Tempat duduk', 'Dekat guru dan jauh dari pintu.')], [4, 13], tetap=1, tinggi=1.2)
-    d.h('E. Jadwal bantuan')
-    d.tabel(['Kegiatan', 'Waktu', 'Pendamping'], [('Latihan kartu kata', 'Senin, Rabu, Jumat, 10 menit', 'Guru kelas'), ('Membaca bersama', 'Setiap malam, 10 menit', 'Orang tua'), ('Tinjauan kemajuan', 'Jumat minggu kedua dan keempat', 'Guru kelas dan guru pendamping')], [6, 6, 5], n=3, tinggi=0.9)
-    d.h('F. Catatan kemajuan')
-    d.tabel(['Tanggal', 'Tujuan', 'Hasil', 'Keputusan'], [('14 Agustus 2026', 1, '22 dari 30 kata', 'Diteruskan'), ('28 Agustus 2026', 1, '24 dari 30 kata', 'Tambah 5 kata dari pelajaran IPAS')], [3.7, 2, 4.8, 6.5], n=6, tinggi=0.8)
-    d.p('Persetujuan orang tua: saya sudah membaca dan ikut menyusun program ini.')
-    d.ttd(kiri='Orang Tua/Wali', kanan='Guru Kelas')
-    d.simpan('program-pembelajaran-individual')
+    """Enam komponen mengikuti Tabel 2.3 Panduan Program Pendidikan Individual Edisi Revisi 2026."""
+    d = Dok('PROGRAM PENDIDIKAN INDIVIDUAL (PPI)', k)
+    d.p('Rahasia. Simpan terkunci dan bagikan hanya kepada tim PPI. Contoh ini memakai murid rekaan.', 'Rahasia. Simpan terkunci dan bagikan hanya kepada tim PPI')
+    d.h('A. Identitas murid')
+    d.identitas([('Nama atau kode', 'Murid A'), ('Tanggal lahir', '12 Mei 2016'), ('Jenis kelamin', 'Laki-laki'), ('Kelas / Fase', 'IV / B'), ('Sekolah', SEKOLAH), ('Jenis hambatan', 'Kesulitan membaca, menurut hasil identifikasi sekolah'), ('Masa berlaku', f'Tahun ajaran {TAHUN}'), ('Tanggal disusun', '31 Juli 2026')])
+    d.h('B. Informasi penting')
+    d.tabel(None, [('Riwayat kelahiran', 'Lahir cukup bulan, menurut cerita orang tua.'), ('Kondisi kesehatan', 'Sehat. Penglihatan dan pendengaran sudah diperiksa di puskesmas, tidak ada keluhan.'), ('Hasil pemeriksaan ahli', 'Belum ada.'), ('Yang disukai', 'Menggambar, mendengarkan cerita, dan membantu teman.'), ('Yang tidak disukai', 'Diminta membaca nyaring di depan kelas tanpa persiapan.'), ('Harapan orang tua', 'Anak dapat membaca petunjuk dan buku pelajaran sendiri.')], [5, 12], tetap=1, tinggi=1.1)
+    d.p('Bagian ini diisi dari wawancara orang tua dan asesmen fungsional guru pada Juli 2026. Guru tidak menetapkan diagnosis.', 'Tulis sumber informasi dan tanggalnya. Diagnosis hanya boleh ditulis dari hasil pemeriksaan tenaga ahli')
+    d.h('C. Kemampuan saat ini')
+    d.tabel(['Area', 'Sudah dapat', 'Perlu dikembangkan'], [
+        ('Komunikasi', 'Menjelaskan pendapat dengan runtut secara lisan.', 'Menyampaikan bahwa ia memerlukan bantuan membaca.'),
+        ('Sosialisasi', 'Bekerja sama dan berbagi alat dengan teman.', 'Mengambil peran selain menggambar dalam kelompok.'),
+        ('Keterampilan hidup sehari-hari', 'Menyiapkan alat belajar sendiri.', 'Mengikuti jadwal tertulis tanpa diingatkan.'),
+        ('Akademik', 'Memahami bacaan yang dibacakan. Membaca 20 dari 30 kata umum dengan tepat.', 'Membaca kalimat panjang. Huruf yang mirip masih sering tertukar.')], [4, 6.5, 6.5], tetap=1, tinggi=1.7)
+    d.h('D. Tujuan')
+    d.p('Pilih kemampuan yang paling penting lebih dulu. Area tanpa tujuan boleh dikosongkan.')
+    d.tabel(['Area', 'Jangka panjang (1 tahun)', 'Jangka pendek (6 bulan)', 'Cara menilai'], [
+        ('Komunikasi', 'Meminta bantuan atas kemauan sendiri di semua pelajaran.', 'Meminta teks dibacakan saat memerlukannya, 3 dari 4 kesempatan.', 'Catatan pengamatan'),
+        ('Sosialisasi', '', '', ''),
+        ('Keterampilan hidup sehari-hari', 'Mengikuti jadwal tertulis sendiri.', 'Mengikuti jadwal bergambar, 4 dari 5 hari sekolah.', 'Daftar cek harian'),
+        ('Akademik', 'Membaca sendiri teks 5 kalimat dan menjawab 4 dari 5 pertanyaan.', 'Membaca 27 dari 30 kata umum dengan tepat.', 'Daftar cek setiap dua minggu')], [3.5, 5, 5, 3.5], tetap=1, tinggi=1.7)
+    d.h('E. Layanan dan akomodasi')
+    d.tabel(['Bagian', 'Yang diberikan'], [('Bahan', 'Huruf lebih besar dengan jarak longgar. Kata kunci diberi gambar.'), ('Cara belajar', 'Petunjuk diberikan satu per satu. Teks dibacakan bila murid meminta.'), ('Tugas dan asesmen', 'Boleh menjawab lisan. Waktu ditambah 15 menit.'), ('Tempat duduk', 'Dekat guru dan jauh dari pintu.'), ('Skema pembelajaran', 'Klasikal berdiferensiasi untuk semua pelajaran. Tujuan individual dalam kelas bersama saat latihan membaca.'), ('Jadwal bantuan', 'Kartu kata dengan guru kelas: Senin, Rabu, Jumat, 10 menit. Membaca bersama orang tua: setiap malam, 10 menit.')], [4, 13], tetap=1, tinggi=1.2)
+    d.h('F. Tim PPI')
+    d.p('Tim paling sedikit terdiri dari pendidik, orang tua, dan kepala sekolah. Guru pendidikan khusus (GPK) dan tenaga ahli ikut bila tersedia.')
+    d.tabel(['Anggota', 'Nama', 'Tugas'], [('Guru kelas (ketua)', GURU, 'Asesmen fungsional, menyusun dan melaksanakan PPI, mencatat perkembangan'), ('Orang tua/wali', 'Orang tua Murid A', 'Memberi informasi, mendampingi di rumah, ikut mengevaluasi'), ('Kepala sekolah', KEPALA, 'Membentuk tim, memantau, dan mengevaluasi pelaksanaan'), ('GPK atau tenaga ahli', 'Belum tersedia', '-')], [4.5, 5, 7.5], tetap=1, tinggi=0.9)
+    d.p('Kami sudah membaca, menyusun, dan menyepakati program ini bersama.')
+    t = d.d.add_table(rows=1, cols=3)
+    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+    for c, a in zip(t.rows[0].cells, ('\nOrang Tua/Wali', 'Mengetahui,\nKepala Sekolah', '.............., ...............\nGuru Kelas')):
+        c.text = a + '\n\n\n\n(............................)'
+    d.h('G. Lampiran: catatan kemajuan')
+    d.tabel(['Tanggal', 'Tujuan', 'Hasil', 'Keputusan'], [('14 Agustus 2026', 'Kata umum', '22 dari 30 kata', 'Diteruskan'), ('28 Agustus 2026', 'Kata umum', '24 dari 30 kata', 'Tambah gambar pada kata yang tertukar'), ('27 November 2026', 'Kata umum', '28 dari 30 kata', 'Lanjut ke kalimat pendek')], [3.7, 3, 4, 6.3], n=6, tinggi=0.8)
+    d.h('H. Lampiran: evaluasi akhir semester')
+    d.p('Dievaluasi tim bersama orang tua pada 11 Desember 2026.', 'Tanggal evaluasi dan anggota tim yang hadir')
+    d.tabel(['Tujuan jangka pendek', 'Hasil', 'Tindak lanjut'], [('Meminta teks dibacakan saat memerlukannya, 3 dari 4 kesempatan', '2 dari 4. Belum tercapai', 'Dilanjutkan. Sepakati kartu tanda minta bantuan'), ('Mengikuti jadwal bergambar, 4 dari 5 hari', '4 dari 5. Tercapai', 'Ganti sebagian gambar dengan tulisan'), ('Membaca 27 dari 30 kata umum', '28 dari 30. Tercapai', 'Tujuan baru: membaca teks 3 kalimat')], [6, 4.5, 6.5], n=4, tinggi=1.1)
+    d.simpan('program-pendidikan-individual')
 
 
 def literasi(k):
