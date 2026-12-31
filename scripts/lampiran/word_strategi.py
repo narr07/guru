@@ -42,14 +42,14 @@ def ppi(k):
         ('Keterampilan hidup sehari-hari', 'Menyiapkan alat belajar sendiri.', 'Mengikuti jadwal tertulis tanpa diingatkan.'),
         ('Akademik', 'Memahami bacaan yang dibacakan. Membaca 20 dari 30 kata umum dengan tepat.', 'Membaca kalimat panjang. Huruf yang mirip masih sering tertukar.')], [4, 6.5, 6.5], tetap=1, tinggi=1.7)
     d.h('D. Tujuan')
-    d.p('Pilih kemampuan yang paling penting lebih dulu. Area tanpa tujuan boleh dikosongkan.')
+    d.p('Pilih kemampuan yang paling penting lebih dulu. Area tanpa tujuan boleh dikosongkan.', sambung=True)
     d.tabel(['Area', 'Jangka panjang (1 tahun)', 'Jangka pendek (6 bulan)', 'Cara menilai'], [
         ('Komunikasi', 'Meminta bantuan atas kemauan sendiri di semua pelajaran.', 'Meminta teks dibacakan saat memerlukannya, 3 dari 4 kesempatan.', 'Catatan pengamatan'),
         ('Sosialisasi', '', '', ''),
         ('Keterampilan hidup sehari-hari', 'Mengikuti jadwal tertulis sendiri.', 'Mengikuti jadwal bergambar, 4 dari 5 hari sekolah.', 'Daftar cek harian'),
         ('Akademik', 'Membaca sendiri teks 5 kalimat dan menjawab 4 dari 5 pertanyaan.', 'Membaca 27 dari 30 kata umum dengan tepat.', 'Daftar cek setiap dua minggu')], [3.5, 5, 5, 3.5], tetap=1, tinggi=1.7)
     d.h('E. Layanan dan akomodasi')
-    d.tabel(['Bagian', 'Yang diberikan'], [('Bahan', 'Huruf lebih besar dengan jarak longgar. Kata kunci diberi gambar.'), ('Cara belajar', 'Petunjuk diberikan satu per satu. Teks dibacakan bila murid meminta.'), ('Tugas dan asesmen', 'Boleh menjawab lisan. Waktu ditambah 15 menit.'), ('Tempat duduk', 'Dekat guru dan jauh dari pintu.'), ('Skema pembelajaran', 'Klasikal berdiferensiasi untuk semua pelajaran. Tujuan individual dalam kelas bersama saat latihan membaca.'), ('Jadwal bantuan', 'Kartu kata dengan guru kelas: Senin, Rabu, Jumat, 10 menit. Membaca bersama orang tua: setiap malam, 10 menit.')], [4, 13], tetap=1, tinggi=1.2)
+    d.tabel(['Bagian', 'Yang diberikan'], [('Bahan', 'Huruf lebih besar dengan jarak longgar. Kata kunci diberi gambar.'), ('Cara belajar', 'Petunjuk diberikan satu per satu. Teks dibacakan bila murid meminta.'), ('Tugas dan asesmen', 'Boleh menjawab lisan. Waktu ditambah 15 menit.'), ('Tempat duduk', 'Dekat guru dan jauh dari pintu.'), ('Skema pembelajaran', 'Individual dalam kelas bersama saat latihan membaca. Klasikal berdiferensiasi untuk kegiatan lain.'), ('Jadwal bantuan', 'Kartu kata dengan guru kelas: Senin, Rabu, Jumat, 10 menit. Membaca bersama orang tua: setiap malam, 10 menit.')], [4, 13], tetap=1, tinggi=1.2)
     d.h('F. Tim PPI')
     d.p('Tim paling sedikit terdiri dari pendidik, orang tua, dan kepala sekolah. Guru pendidikan khusus (GPK) dan tenaga ahli ikut bila tersedia.')
     d.tabel(['Anggota', 'Nama', 'Tugas'], [('Guru kelas (ketua)', GURU, 'Asesmen fungsional, menyusun dan melaksanakan PPI, mencatat perkembangan'), ('Orang tua/wali', 'Orang tua Murid A', 'Memberi informasi, mendampingi di rumah, ikut mengevaluasi'), ('Kepala sekolah', KEPALA, 'Membentuk tim, memantau, dan mengevaluasi pelaksanaan'), ('GPK atau tenaga ahli', 'Belum tersedia', '-')], [4.5, 5, 7.5], tetap=1, tinggi=0.9)
@@ -59,6 +59,7 @@ def ppi(k):
     for c, a in zip(t.rows[0].cells, ('\nOrang Tua/Wali', 'Mengetahui,\nKepala Sekolah', '.............., ...............\nGuru Kelas')):
         c.text = a + '\n\n\n\n(............................)'
     d.h('G. Lampiran: catatan kemajuan')
+    d.d.paragraphs[-1].paragraph_format.page_break_before = True
     d.tabel(['Tanggal', 'Tujuan', 'Hasil', 'Keputusan'], [('14 Agustus 2026', 'Kata umum', '22 dari 30 kata', 'Diteruskan'), ('28 Agustus 2026', 'Kata umum', '24 dari 30 kata', 'Tambah gambar pada kata yang tertukar'), ('27 November 2026', 'Kata umum', '28 dari 30 kata', 'Lanjut ke kalimat pendek')], [3.7, 3, 4, 6.3], n=6, tinggi=0.8)
     d.h('H. Lampiran: evaluasi akhir semester')
     d.p('Dievaluasi tim bersama orang tua pada 11 Desember 2026.', 'Tanggal evaluasi dan anggota tim yang hadir')
