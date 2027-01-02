@@ -31,6 +31,41 @@ useSeoMeta({
   ogDescription: description
 })
 
+const site = useSiteConfig()
+const url = `${site.url}${page.value.path}/`
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Article',
+          '@id': `${url}#article`,
+          'headline': title,
+          description,
+          'inLanguage': 'id-ID',
+          'mainEntityOfPage': url,
+          'datePublished': page.value.diterbitkan,
+          'dateModified': page.value.diperbarui,
+          'author': PENULIS,
+          'publisher': PENULIS,
+          'isPartOf': { '@id': `${site.url}/#website` }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Beranda', 'item': `${site.url}/` },
+            { '@type': 'ListItem', 'position': 2, 'name': title, 'item': url }
+          ]
+        }
+      ]
+    }).replace(/</g, '\\u003c')
+  }]
+})
+
+const tanggal = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'UTC' })
+
 const headline = computed(() => findPageHeadline(navigation?.value, page.value?.path))
 
 defineOgImage('Docs', { title, description, headline: headline.value })
@@ -73,6 +108,18 @@ const links = computed(() => {
         v-if="page"
         :value="page"
       />
+
+      <p
+        v-if="page.diperbarui"
+        class="text-sm text-muted"
+      >
+        Ditulis oleh
+        <ULink
+          to="https://permadi.dev/id/tentang"
+          class="underline"
+        >Dinar Permadi Yusup</ULink>, guru SD. Diperbarui
+        <time :datetime="page.diperbarui">{{ tanggal(page.diperbarui) }}</time>.
+      </p>
 
       <USeparator v-if="surround?.length" />
 

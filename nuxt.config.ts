@@ -59,7 +59,13 @@ export default defineNuxtConfig({
   },
 
   experimental: {
-    asyncContext: true
+    asyncContext: true,
+    defaults: {
+      nuxtLink: {
+        // Cloudflare Pages mengalihkan (308) alamat tanpa garis miring; berkas dikecualikan di ProseA.vue
+        trailingSlash: 'append'
+      }
+    }
   },
 
   compatibilityDate: '2026-06-30',

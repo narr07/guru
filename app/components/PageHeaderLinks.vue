@@ -6,7 +6,9 @@ const toast = useToast()
 const { copy, copied } = useClipboard()
 const site = useSiteConfig()
 
-const mdPath = computed(() => `${site.url}/raw${route.path}.md`)
+// Alamat halaman berakhiran garis miring, berkas mentahnya tidak
+const rawPath = computed(() => `/raw${route.path.replace(/\/$/, '')}.md`)
+const mdPath = computed(() => `${site.url}${rawPath.value}`)
 
 const items = [
   {
@@ -24,7 +26,8 @@ const items = [
     label: 'Lihat sebagai Markdown',
     icon: 'i-simple-icons:markdown',
     target: '_blank',
-    to: `/raw${route.path}.md`
+    to: rawPath.value,
+    trailingSlash: 'remove' as const
   },
   {
     label: 'Buka di ChatGPT',
@@ -41,7 +44,7 @@ const items = [
 ]
 
 async function copyPage() {
-  copy(await $fetch<string>(`/raw${route.path}.md`))
+  copy(await $fetch<string>(rawPath.value))
 }
 </script>
 

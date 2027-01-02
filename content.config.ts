@@ -13,6 +13,8 @@ export default defineContentConfig({
         exclude: ['index.md']
       },
       schema: z.object({
+        diterbitkan: z.string().optional(),
+        diperbarui: z.string().optional(),
         links: z.array(z.object({
           label: z.string(),
           icon: z.string(),

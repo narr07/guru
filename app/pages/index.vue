@@ -15,6 +15,23 @@ useSeoMeta({
   ogDescription: description
 })
 
+const site = useSiteConfig()
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      'name': site.name,
+      'url': `${site.url}/`,
+      description,
+      'inLanguage': 'id-ID',
+      'publisher': PENULIS
+    }).replace(/</g, '\\u003c')
+  }]
+})
+
 defineOgImage('Docs', { title, description })
 </script>
 
