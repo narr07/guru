@@ -70,19 +70,6 @@ const headline = computed(() => findPageHeadline(navigation?.value, page.value?.
 
 defineOgImage('Docs', { title, description, headline: headline.value })
 
-const links = computed(() => {
-  const links = []
-  if (toc?.bottom?.edit) {
-    links.push({
-      icon: 'i-lucide-external-link',
-      label: 'Sunting halaman ini',
-      to: `${toc.bottom.edit}/${page?.value?.stem}.${page?.value?.extension}`,
-      target: '_blank'
-    })
-  }
-
-  return [...links, ...(toc?.bottom?.links || [])].filter(Boolean)
-})
 </script>
 
 <template>
@@ -118,7 +105,7 @@ const links = computed(() => {
           to="https://permadi.dev/id/tentang"
           class="underline"
         >Dinar Permadi Yusup</ULink>, guru SD. Diperbarui
-        <time :datetime="page.diperbarui">{{ tanggal(page.diperbarui) }}</time>.
+        <time :datetime="page.diperbarui">{{ tanggal(page.diperbarui!) }}</time>.
       </p>
 
       <USeparator v-if="surround?.length" />
@@ -150,10 +137,7 @@ const links = computed(() => {
               type="dashed"
             />
 
-            <UPageLinks
-              :title="toc.bottom.title"
-              :links="links"
-            />
+            <UPageLinks :links="toc.bottom.links" />
           </div>
         </template>
       </UContentToc>
