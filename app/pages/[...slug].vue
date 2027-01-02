@@ -69,7 +69,6 @@ const tanggal = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { dat
 const headline = computed(() => findPageHeadline(navigation?.value, page.value?.path))
 
 defineOgImage('Docs', { title, description, headline: headline.value })
-
 </script>
 
 <template>
