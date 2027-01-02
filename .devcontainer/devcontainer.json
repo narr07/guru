@@ -1,0 +1,14 @@
+{
+  "name": "guru.permadi.dev",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "postCreateCommand": "npm install -g bun@1.2.15 && bun install --frozen-lockfile",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Pratinjau situs", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["Vue.volar", "dbaeumer.vscode-eslint", "Nuxt.mdc"]
+    }
+  }
+}
